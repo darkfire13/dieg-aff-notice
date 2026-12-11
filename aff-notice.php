@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Affiliate Notice
  * Description: Adds an affiliate disclosure to posts that contain affiliate links (URL Shortify short links, listed domains, rel="sponsored"). Works with URL Shortify and URL Shortify (Premium) by KaizenCoders. A separate text for each language (Polylang, WPML or the site language).
- * Version: 1.4.0
+ * Version: 1.4.1
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Plugin URI: https://github.com/darkfire13/dieg-aff-notice
@@ -564,6 +564,10 @@ final class Aff_Notice
     public static function filter_content(string $content): string
     {
         // only the top-level content of the page, not a the_content call made by a shortcode inside it
+        // not while the theme or SEO plugins build an excerpt / description from the content
+        if (doing_filter('get_the_excerpt') || doing_filter('wp_trim_excerpt') || doing_action('wp_head')) {
+            return $content;
+        }
         if (self::$shown || self::$depth !== 1 || !is_singular() || !in_the_loop() || !is_main_query()) {
             return $content;
         }

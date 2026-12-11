@@ -4,7 +4,7 @@ Tags: affiliate, disclosure, ftc, url shortify, polylang
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,9 @@ No. One regular expression over the post HTML on single pages; URL Shortify link
 Choose "Always show" in the Affiliate Notice box of the post editor.
 
 == Changelog ==
+
+= 1.4.1 =
+* Fix: no notice when the theme built an excerpt from the content before showing the post (the notice went into the excerpt).
 
 = 1.4.0 =
 * New built-in notice texts (EN, ES, PT-BR, RU, UK) on behalf of the site ("we").
