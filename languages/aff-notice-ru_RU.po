@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Affiliate Notice 1.4.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: aff-notice\n"
+
+msgid "Adds an affiliate disclosure to posts that contain affiliate links (URL Shortify short links, listed domains, rel=\"sponsored\"). Works with URL Shortify and URL Shortify (Premium) by KaizenCoders. A separate text for each language (Polylang, WPML or the site language)."
+msgstr "Добавляет партнёрское раскрытие в записи с партнёрскими ссылками (короткие ссылки URL Shortify, заданные домены, rel=\"sponsored\"). Совместим с URL Shortify и URL Shortify (Premium) от KaizenCoders. Отдельный текст для каждого языка (Polylang, WPML или язык сайта)."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Before the content"
+msgstr "Перед текстом"
+
+msgid "After the content"
+msgstr "После текста"
+
+msgid "Shortcode only"
+msgstr "Только шорткодом"
+
+msgid "The notice is shown in posts that contain an affiliate link: a URL Shortify short link, a link to one of the domains below or a link with <code>rel=\"sponsored\"</code>. In a post you can force the notice on or off (the “Affiliate Notice” box in the sidebar). The <code>[aff_notice]</code> shortcode places the notice where you need it."
+msgstr "Блок выводится в записях, где есть партнёрская ссылка: короткая ссылка URL Shortify, ссылка на домен из списка ниже или ссылка с <code>rel=\"sponsored\"</code>. В записи блок можно включить или выключить вручную (поле «Affiliate Notice» на боковой панели). Шорткод <code>[aff_notice]</code> ставит блок в нужное место."
+
+msgid "Position"
+msgstr "Где выводить"
+
+msgid "Post types"
+msgstr "Типы записей"
+
+msgid "Treat URL Shortify short links as affiliate links"
+msgstr "Короткие ссылки URL Shortify считать партнёрскими"
+
+msgid "Affiliate domains"
+msgstr "Партнёрские домены"
+
+msgid "One per line, subdomains included."
+msgstr "По одному на строку, поддомены учитываются."
+
+msgid "Check"
+msgstr "Проверка"
+
+msgid "Posts with affiliate links and links that bypass URL Shortify: <code>wp aff-notice scan</code>."
+msgstr "Записи с партнёрскими ссылками и ссылки в обход URL Shortify: <code>wp aff-notice scan</code>."
+
+msgid "Auto (by links)"
+msgstr "Авто (по ссылкам)"
+
+msgid "Always show"
+msgstr "Всегда показывать"
+
+msgid "Never show"
+msgstr "Не показывать"
+
+msgid "Notice text"
+msgstr "Текст раскрытия"
+
+msgid "The list contains the site languages (Polylang, WPML or the site language) and built-in examples. A language without its own text gets the English (default) text."
+msgstr "В списке — языки сайта (Polylang, WPML или язык сайта) и встроенные примеры. Языку без своего текста выводится английский (default)."
+
+msgid "List pages"
+msgstr "Страницы-списки"
+
+msgid "Show on list pages: blog page, categories, tags, other taxonomies, authors, dates, search results, WooCommerce shop, product categories, tags and attributes"
+msgstr "Показывать на страницах-списках: страница блога, рубрики, метки, другие таксономии, авторы, даты, поиск, магазин WooCommerce, категории, метки и атрибуты товаров"
+
+msgid "Shown when an affiliate link is in the description of the category, tag or author, in a manual excerpt of a listed post or in the buy button of an external product."
+msgstr "Блок выводится, если партнёрская ссылка есть в описании рубрики, метки или автора, в ручной цитате записи из списка или в кнопке покупки внешнего товара."
+
+msgid "Front page"
+msgstr "Главная страница"
+
+msgid "Show on the front page"
+msgstr "Показывать на главной странице"
+
+msgid "Off: never shown on the front page. On: always shown there, whatever links the page has."
+msgstr "Выключено: на главной блок не выводится никогда. Включено: выводится всегда, независимо от ссылок на странице."
