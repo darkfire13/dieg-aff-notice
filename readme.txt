@@ -4,7 +4,7 @@ Tags: affiliate, disclosure, ftc, url shortify, polylang
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,7 @@ The notice is a normal visible block (no `display:none`, no spoiler) marked with
 
 = Compatibility =
 
+* Tested with themes: Storefront (Automattic), Reboot (WPShop), REHub (Wpsoul), including child themes.
 * [URL Shortify](https://wordpress.org/plugins/url-shortify/) and URL Shortify (Premium) by KaizenCoders — short links are detected automatically, no setup needed.
 * Polylang (with Polylang for WooCommerce), WPML or a single-language site.
 * WooCommerce: products, shop, product categories, tags and attributes, external (affiliate) products.
@@ -75,6 +76,10 @@ No. One regular expression over the post HTML on single pages; URL Shortify link
 Choose "Always show" in the Affiliate Notice box of the post editor.
 
 == Changelog ==
+
+= 1.5.0 =
+* Tested with Storefront, Reboot and REHub themes (and their child themes); the notice no longer depends on how a theme builds excerpts.
+* Settings available in the REST API (`/wp/v2/settings`, key `aff_notice`) for sites managed without WP-CLI.
 
 = 1.4.1 =
 * Fix: no notice when the theme built an excerpt from the content before showing the post (the notice went into the excerpt).

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Affiliate Notice
  * Description: Adds an affiliate disclosure to posts that contain affiliate links (URL Shortify short links, listed domains, rel="sponsored"). Works with URL Shortify and URL Shortify (Premium) by KaizenCoders. A separate text for each language (Polylang, WPML or the site language).
- * Version: 1.4.1
+ * Version: 1.5.0
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Plugin URI: https://github.com/darkfire13/dieg-aff-notice
@@ -42,6 +42,7 @@ final class Aff_Notice
     public static function init(): void
     {
         add_action('init', [self::class, 'load_textdomain']);
+        add_action('init', [self::class, 'register']);   // admin form and REST API (/wp/v2/settings, key aff_notice)
         add_filter('the_content', [self::class, 'depth_in'], PHP_INT_MIN);
         add_filter('the_content', [self::class, 'filter_content'], 99);
         add_filter('the_content', [self::class, 'depth_out'], PHP_INT_MAX);
@@ -53,7 +54,6 @@ final class Aff_Notice
         add_action('loop_end', [self::class, 'loop_end']);
         if (is_admin()) {
             add_action('admin_menu', [self::class, 'menu']);
-            add_action('admin_init', [self::class, 'register']);
             add_action('add_meta_boxes', [self::class, 'meta_box']);
             add_action('save_post', [self::class, 'save_meta'], 10, 2);
             add_filter('plugin_action_links_' . plugin_basename(__FILE__), [self::class, 'action_links']);
@@ -633,7 +633,26 @@ final class Aff_Notice
 
     public static function register(): void
     {
-        register_setting('aff_notice', self::OPT, ['sanitize_callback' => [self::class, 'sanitize']]);
+        register_setting('aff_notice', self::OPT, [
+            'type'              => 'object',
+            'default'           => self::defaults(),
+            'sanitize_callback' => [self::class, 'sanitize'],
+            'show_in_rest'      => [
+                'schema' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'texts'      => ['type' => 'object', 'additionalProperties' => ['type' => 'string']],
+                        'position'   => ['type' => 'string', 'enum' => ['before', 'after', 'none']],
+                        'post_types' => ['type' => 'array', 'items' => ['type' => 'string']],
+                        'hosts'      => ['type' => 'string'],
+                        'shortify'   => ['type' => 'integer'],
+                        'archives'   => ['type' => 'integer'],
+                        'front'      => ['type' => 'integer'],
+                        'css'        => ['type' => 'string'],
+                    ],
+                ],
+            ],
+        ]);
     }
 
     public static function sanitize($in): array

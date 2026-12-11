@@ -10,6 +10,8 @@ Typical disclosure plugins attach the notice by categories. On a multilingual si
 
 **Live example:** [Best Antidetect Browsers](https://dieg.info/en/articles-en/best-antidetect-browsers-free-paid/) on [dieg.info](https://dieg.info/en/) (EN, RU, PT with Polylang).
 
+**Tested with themes:** Storefront (Automattic), Reboot (WPShop), REHub (Wpsoul), including child themes.
+
 ## What counts as an affiliate link
 
 - a [URL Shortify](https://wordpress.org/plugins/url-shortify/) short link (`/goto/…`), read from its links table — new links work automatically;
